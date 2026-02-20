@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Bordeaux Intervention | Conditions / CGU</title>
+  <link rel="shortcut icon" href="image/Logo_Bordeaux_Intervention.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@1,900&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" crossorigin="anonymous">
+
+  <style>
+    :root{
+      --color-primary:#b30000;
+      --color-secondary:#ffb300;
+      --color-accent:#5b2a86;
+
+      --color-bg-900:#0f0f14;
+      --color-bg-700:#15151f;
+      --color-bg-500:#1b1b26;
+
+      --color-border:#2b2b3a;
+      --color-text:#cfccdE;
+      --color-title:#ffffff;
+
+      --border:1px solid var(--color-border);
+      --radius:.6rem;
+
+      --font-title:'Barlow',sans-serif;
+      --font-text:'Rubik',sans-serif;
+    }
+
+    body,html{
+      margin:0;
+      font-family:var(--font-text);
+      background:var(--color-bg-900);
+      color:var(--color-text);
+    }
+
+    header{
+      background:linear-gradient(180deg, rgba(179,0,0,.55), rgba(15,15,20,0));
+      border-bottom:var(--border);
+      padding:28px 18px;
+      text-align:center;
+    }
+
+    header img{width:110px;height:auto;display:block;margin:0 auto 10px auto;}
+    header h1{
+      margin:0;
+      color:var(--color-title);
+      font-family:var(--font-title);
+      font-style:italic;
+      text-transform:uppercase;
+      font-size:2rem;
+    }
+    header p{margin-top:8px;opacity:.8}
+
+    .container{max-width:980px;margin:0 auto;padding:22px 18px 60px 18px;}
+    .panel{
+      background:var(--color-bg-700);
+      border:var(--border);
+      border-radius:var(--radius);
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .panel:before{
+      content:"";
+      position:absolute;inset:-120px auto auto -120px;
+      width:280px;height:280px;border-radius:50%;
+      background:radial-gradient(circle, rgba(255,179,0,.30), rgba(255,255,255,0) 70%);
+      opacity:.9;
+    }
+    h2{
+      font-family:var(--font-title);
+      font-style:italic;
+      text-transform:uppercase;
+      color:var(--color-secondary);
+      margin:26px 0 10px 0;
+    }
+    p{line-height:1.7;margin:0 0 12px 0}
+    a{color:var(--color-secondary);text-decoration:none;border-bottom:1px solid rgba(255,179,0,.35)}
+    a:hover{border-bottom-color:rgba(255,179,0,.75)}
+
+    .back{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin-top:18px;
+      padding:12px 18px;
+      border-radius:999px;
+      background:var(--color-primary);
+      color:white;
+      font-family:var(--font-title);
+      font-style:italic;
+      text-transform:uppercase;
+      border:1px solid rgba(255,255,255,.25);
+    }
+    footer{opacity:.55;text-align:center;padding:22px 12px;border-top:var(--border)}
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="image/Logo_Bordeaux_Intervention.png" alt="Bordeaux Intervention">
+    <h1>Conditions / CGU</h1>
+    <p>Dernière mise à jour : <span id="d"></span></p>
+  </header>
+
+  <div class="container">
+    <div class="panel">
+      <p>
+        Les présentes conditions encadrent l’utilisation de la boutique et l’achat de <strong>Bordcoin</strong>.
+        En utilisant ce site, vous acceptez ces conditions.
+      </p>
+
+      <h2>1. Achats & paiements</h2>
+      <p>Tout achat est définitif. Aucun remboursement n’est effectué une fois la transaction validée.</p>
+
+      <h2>2. Livraison</h2>
+      <p>La livraison des Bordcoin se fait via ticket Discord. Délai maximum annoncé : <strong>1 heure</strong>.</p>
+
+      <h2>3. Fraude & abus</h2>
+      <p>Toute tentative de fraude, rétrofacturation (chargeback) ou utilisation abusive entraîne une sanction et la suppression des avantages sans remboursement.</p>
+
+      <h2>4. Support</h2>
+      <p>Le support se fait via Discord : <a href="https://discord.gg/D9NrDcSKhU" target="_blank" rel="noopener">discord.gg/D9NrDcSKhU</a></p>
+
+      <h2>5. Responsabilité</h2>
+      <p>Le projet n’est pas affilié à Rockstar Games. Vous êtes responsable de l’utilisation de votre compte et de vos accès.</p>
+
+      <a class="back" href="index.html"><i class="fas fa-arrow-left"></i> Retour accueil</a>
+    </div>
+  </div>
+
+  <footer>
+    © Bordeaux Intervention — Tous droits réservés
+  </footer>
+
+  <script>
+    const now = new Date();
+    document.getElementById("d").textContent = now.toLocaleDateString("fr-FR");
+  </script>
+</body>
+</html>

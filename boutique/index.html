@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Bordeaux Intervention | Bienvenue !</title>
+
+  <!-- Si ton template a vraiment ce fichier, garde-le -->
+  <link href="templates/209/css/style.min.html" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="image/Logo_Bordeaux_Intervention.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@1,900&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" crossorigin="anonymous">
+
+  <style>
+/* =========================
+   TEMPLATE CSS (ton index)
+   + MODIFS BORDEAUX (couleurs + finitions)
+   ========================= */
+
+/*OVERRIDE*/
+.nav > li > a {padding: 0;}
+.nav > li > a:hover, .nav > li > a:focus {background: transparent;}
+select:active, select:focus, select:hover, select {outline: none;}
+.nav:before {content: none;} .nav:after {content: none;}
+.panel {margin: 0;} .container:after {content: none;}
+@media (min-width: 1200px) {.container {width: var(--container-width);}}
+@media (min-width: 768px) {.container {width:100%;} .body .content, .body .sidebar {width: 100%; float: none;}}
+.btn:focus, .btn:active:focus, .btn.active:focus .btn:active, .btn.active {outline: none; color: var(--color-title);}
+.btn:hover, .btn:focus, .btn:active {color: var(--color-title);}
+input:focus, input:active, input:hover {outline: none;}
+body, .btn {line-height: 1.25em}
+.body .sidebar {position: static !important;}
+.body .content, .body .sidebar {width: 100%; float: none; padding: 0;}
+.body {padding: 0}
+.body::before, .body::after {content: none;}
+a:active, a:focus {text-decoration: none;}
+
+/************************
+VARIABLES (MODIF BORDEAUX)
+************************/
+:root {
+  --color-primary: #b30000;     /* Rouge Bordeaux */
+  --color-secondary: #ffb300;   /* Or Bordcoin */
+  --color-accent: #5b2a86;      /* Violet logo */
+  --color-red: #b30000;
+  --color-green: #2ecc71;
+
+  /* Darkmode Colors */
+  --color-bg-900: #0f0f14;
+  --color-bg-700: #15151f;
+  --color-bg-500: #1b1b26;
+
+  --color-border: #2b2b3a;
+  --color-text: #cfccdE;
+  --color-title: #ffffff;
+
+  --font-size: 100%;
+  --font-family-title: 'Barlow', sans-serif;
+  --font-family-text: 'Rubik', sans-serif;
+
+  --border-width: 1px;
+  --border: var(--border-width) solid var(--color-border);
+  --border-hover: var(--border-width) solid #3a3a52;
+  --border-glow: var(--border-width) solid rgba(255, 255, 255, .35);
+  --border-glow-hover: var(--border-width) solid rgba(255, 255, 255, .5);
+  --border-radius: .5rem;
+
+  --transition: all .2s ease-in-out;
+  --container-width: 1200px;
+
+  --spacing-xs: .5rem;
+  --spacing-s: 1rem;
+  --spacing-m: 2rem;
+  --spacing-l: 4rem;
+  --spacing-grid: 1.5rem;
+  --spacing-markup: 1rem;
+}
+
+@media only screen and (max-width: 800px) {
+  :root {
+    --spacing-s: .75rem;
+    --spacing-m: 1.5rem;
+    --spacing-l: 3rem;
+    --spacing-grid: 1rem;
+  }
+}
+
+/************************
+GLOBAL
+************************/
+* {margin: 0; padding: 0; text-decoration: none;}
+body, html {
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-family-text);
+  font-size: 100%;
+  color: var(--color-text);
+  background: var(--color-bg-900);
+  overflow-x: hidden;
+  margin: 0;
+}
+button {background: none; color: inherit; border: none; padding: 0; font: inherit; cursor: pointer; outline: inherit;}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-title);
+  font-style: italic;
+  line-height: 1em;
+  text-transform: uppercase;
+  color: var(--color-title);
+  margin: 0;
+}
+h1 {font-size: 3rem;}
+h2 {font-size: 2rem;}
+h3 {font-size: 1.5rem;}
+h4 {font-size: 1rem;}
+p, ul, ol {line-height: 1.5em; margin: 0;}
+a {color: var(--color-text);}
+a:hover {text-decoration: none; color: var(--color-text);}
+input, select {
+  display: inline-block;
+  font-family: var(--font-family-text);
+  color: var(--color-title);
+  padding: .75rem 1.5rem;
+  background: var(--color-bg-700);
+  border: var(--border);
+  border-radius: var(--border-radius);
+  height: 3rem;
+  min-width: calc(3rem + 1ch);
+}
+select {-moz-appearance:none; -webkit-appearance:none; appearance:none;}
+.container {max-width: var(--container-width); margin: 0 auto; padding: 0 var(--spacing-s);}
+.container::before {content:none;}
+.unselectable {-moz-user-select: none; -khtml-user-select: none; -webkit-user-select: none; -ms-user-select: none; user-select: none;}
+
+.iconBoxed {display: flex; width: 3.5rem; height: 3.5rem; justify-content: center; align-items: center; text-align: center; border-radius: var(--border-radius);}
+.iconBoxed--rounded {border-radius: 100%; width: 3rem; height: 3rem;}
+.iconBoxed svg {max-width: 2rem; max-height: 2rem; vertical-align: middle;}
+
+.btn {
+  font-family: var(--font-family-title);
+  font-style: italic;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-s);
+  padding: .75rem 1.5rem;
+  border-radius: 3rem;
+  border: var(--border-width) solid transparent;
+  color: var(--color-title);
+  height: 3rem;
+  transition: var(--transition);
+}
+.btn--primary {color: var(--color-title); background: var(--color-primary);}
+.btn--dark {color: var(--color-title); background: var(--color-bg-900); border: var(--border);}
+.btn--primary:hover, .btn--dark:hover {border: var(--border-glow);}
+
+.text--title {
+  font-family: var(--font-family-title);
+  font-style: italic;
+  line-height: 1em;
+  text-transform: uppercase;
+  color: var(--color-title);
+  font-size: 1.25rem;
+}
+.text--small {font-size: 1rem; opacity: .5;}
+
+/************************
+HEADER (ton template)
+************************/
+.header__socialWrapper {background: var(--color-bg-700); padding: var(--spacing-xs) 0; box-sizing: border-box; min-height: 58px; display: flex;}
+.header__socialWrapper .container {display: flex; justify-content: space-between; align-items: center;}
+
+.header__logoWrapper {background: var(--color-bg-500); border: var(--border); border-left: 0; border-right: 0; padding: var(--spacing-m) 0;}
+.header__logoWrapper .container {display: grid; grid-template-columns: repeat(3, 1fr); justify-content: space-between; align-items: center;}
+
+.header__externalLink {display: flex; align-items: center; gap: var(--spacing-grid);}
+.header__server {text-align: right; justify-content: flex-end;}
+.header__server .text--title {color: var(--color-secondary);}
+.header__server .iconBoxed {background: var(--color-secondary);}
+
+.header__discord {text-align: left;}
+.header__discord .text--title {color: var(--color-primary);}
+.header__discord .iconBoxed {background: var(--color-primary);}
+
+.header__logo {width: 10rem; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: center;}
+.header__logo img {position: absolute; width: 10rem; height: auto; max-height: 10rem; z-index: 2;}
+.header__logoBlurred {
+  filter: blur(6px);
+  -webkit-filter: blur(6px);
+  opacity: .12;
+  position: absolute;
+  width: 22rem;
+  height: 22rem;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 5rem;
+  z-index: 1;
+  animation: blurGlow 5s ease-in-out infinite;
+}
+
+.header__mobileMenu {background: rgba(0,0,0,.15); transition: var(--transition);}
+.header__mobileMenu:hover {border: var(--border);}
+.header__mobileMenu i {color: var(--color-title);}
+.header__mobileMenu, .header__mobileNav {display: none;}
+
+.header__navWrapper {background: var(--color-bg-700); border-bottom: var(--border); padding: var(--spacing-s) 0; position: relative; z-index: 1;}
+.nav {list-style-type: none; padding: 0; margin: 0; flex-wrap: wrap;}
+.nav a {font-family: var(--font-family-title); font-style: italic; line-height: 1em; text-transform: uppercase; color: var(--color-title); font-size: 1.25rem;}
+.nav .active a {color: var(--color-secondary);}
+.menuWrapper {position: fixed; top: 0; right: 0; width: 0; height: 100vh; z-index: 100; opacity: 0; box-sizing: border-box; transition: var(--transition); overflow-y: scroll;}
+.menuWrapper--open {width: 80%; opacity: 1;}
+@media only screen and (min-width: 800px) {.menuWrapper--open {width: 500px; opacity: 1;}}
+
+.dropdownMenu {display: none; border: var(--border); border-radius: var(--border-radius); background: rgba(0,0,0,.85); backdrop-filter: blur(8px); list-style-type: none; padding: var(--spacing-xs) 0; margin: 0; min-width: 10rem; position: absolute; top: calc(100% + var(--spacing-xs)); right: 0; z-index: 999;}
+.dropdownMenu.dropdownMenu--open {display: block;}
+
+.panel {display: block; background: var(--color-bg-700); border: var(--border); border-radius: var(--border-radius); position: relative; padding: var(--spacing-grid); overflow: hidden;}
+.panel::before, .panel::after {
+  content: "";
+  position: absolute;
+  top: -10rem;
+  width: 30rem;
+  height: 30rem;
+  border-radius: 50%;
+  opacity: .35;
+}
+.panel::before {
+  left: 0;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(179,0,0,.75) 0%, rgba(255,255,255,0) 70%);
+}
+.panel::after {
+  right: 0;
+  transform: translate(50%, -50%);
+  background: radial-gradient(circle, rgba(255,179,0,.55) 0%, rgba(255,255,255,0) 70%);
+}
+
+.body {box-sizing: border-box; display: grid; gap: var(--spacing-grid); margin: var(--spacing-l) 0;}
+.sidebar {display: grid; gap: var(--spacing-grid);}
+@media only screen and (min-width: 800px) {.body {grid-template-columns: 1fr 3fr;}}
+@media only screen and (max-width: 800px) {.content {order: 1;} .body > div:first-child {order: 2;}}
+
+.module {background: var(--color-bg-700); border: var(--border); border-radius: var(--border-radius);}
+.module__heading {display: flex; align-items: center; padding: var(--spacing-s); padding-bottom: 0; color: var(--color-title); font-size: 1.1rem;}
+.module__heading i {margin-right: var(--spacing-s);}
+.module__heading h2 {font-size: 1.25rem;}
+.module__body {padding: var(--spacing-s);}
+
+footer h3 {font-size: 1rem; margin-bottom: var(--spacing-xs);}
+footer p {color: rgba(255,255,255,.4);}
+footer a {color: rgba(255,255,255,.7); transition: var(--transition);}
+footer a:hover {color: var(--color-secondary);}
+@media only screen and (min-width: 800px) {
+  footer {padding: var(--spacing-grid) 0;}
+  footer .container {display: flex; align-items: center; justify-content: space-between;}
+  footer .container div:last-child {text-align: right;}
+}
+
+.popup {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  left: 50%;
+  top: 50%;
+  z-index: 101;
+  display: none;
+  background: var(--color-bg-500);
+  padding: var(--spacing-grid);
+  border-radius: var(--border-radius);
+  border: var(--border);
+  overflow: hidden;
+  text-align: center;
+}
+.popupBack {position: absolute; top: 0; left: 0; background: black; opacity: .6; width: 100%; height: 100%; z-index: 100; display: none;}
+.popup h2 {display: block; padding: var(--spacing-s); background: var(--color-bg-900); border-radius: var(--border-radius);}
+.popup__logoBackground {display: block; height: 150%; position: absolute; transform: translate(-50%, -50%); top: 50%; left: 50%; filter: grayscale(100%); z-index: -1; opacity: .12;}
+@keyframes blurGlow {0% {opacity: .10;} 50% {opacity: .20;} 100% {opacity: .10;}}
+  </style>
+</head>
+
+<body>
+  <!-- WEBSITE HEADER -->
+  <header>
+    <div class="header__socialWrapper">
+      <div class="container">
+        <ul class="nav--secondary"></ul>
+      </div>
+    </div>
+
+    <div class="header__logoWrapper">
+      <div class="container">
+        <!-- Game Server (bouton copie connect) -->
+        <button class="header__server header__externalLink" id="serverLink">
+          <div>
+            <!-- Remplace regmvx si besoin -->
+            <h2 class="text--title" id="serverText" data-ip="connect cfx.re/join/regmvx">cfx.re/join/regmvx</h2>
+            <p>Rejoignez <span id="serverCount">+50</span> joueurs !</p>
+          </div>
+          <div class="iconBoxed">
+            <!-- Icône coeur (gardée) -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+              <path d="M9.719,17.073l-6.562-6.51c-0.27-0.268-0.504-0.567-0.696-0.888C1.385,7.89,1.67,5.613,3.155,4.14c0.864-0.856,2.012-1.329,3.233-1.329c1.924,0,3.115,1.12,3.612,1.752c0.499-0.634,1.689-1.752,3.612-1.752c1.221,0,2.369,0.472,3.233,1.329c1.484,1.473,1.771,3.75,0.693,5.537c-0.19,0.32-0.425,0.618-0.695,0.887l-6.562,6.51C10.125,17.229,9.875,17.229,9.719,17.073" fill="#fff"/>
+            </svg>
+          </div>
+        </button>
+
+        <!-- Logo -->
+        <a href="index.html" class="header__logo">
+          <img class="unselectable" src="image/Logo_Bordeaux_Intervention.png" alt="Bordeaux Intervention" />
+        </a>
+
+        <!-- Discord -->
+        <a href="https://discord.gg/D9NrDcSKhU" class="header__discord header__externalLink" id="discordLink" target="_blank" rel="noopener">
+          <div class="iconBoxed">
+            <!-- Discord icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+              <path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028 14.09 14.09 0 001.226-1.994.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z" fill="#fff"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text--title">Discord</h2>
+            <p>Support & boutique Bordcoin</p>
+          </div>
+        </a>
+
+        <!-- Blurred Logo -->
+        <img class="header__logoBlurred unselectable" src="image/Logo_Bordeaux_Intervention.png" alt="" />
+
+        <!-- Mobile Menu -->
+        <button class="header__mobileMenu btn btn--dark" onclick="manageMenu('open', 'nav')">
+          <span class="text--title">MENU</span><i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="header__navWrapper">
+      <div class="container">
+        <ul class="nav menuWrapper" data-toggle="nav">
+          <button class="header__closeMobileNav iconBoxed iconBoxed--rounded btn--dark" onclick="manageMenu('close', 'nav')">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+
+          <li class="active"><a href="index.html">ACCUEIL</a></li>
+          <li><a href="coins.html">🪙 ACHETER DES BORDCOIN</a></li>
+
+          <div>
+            <!-- Bouton simple vers Discord (au lieu du lien bug) -->
+            <button class="header__cart btn btn--dark" onclick="window.open('https://discord.gg/D9NrDcSKhU','_blank')">
+              <div class="cart__info">
+                <h2><i class="fas fa-headset"></i> SUPPORT</h2>
+              </div>
+            </button>
+          </div>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- WEBSITE MAIN CONTENT -->
+  <main>
+    <div class="container">
+      <div class="notification"></div>
+
+      <div class="body">
+        <div>
+          <div class="sidebar">
+            <div class="module">
+              <div class="module__heading">
+                <i class="fas fa-info-circle"></i>
+                <h2>INFORMATIONS</h2>
+              </div>
+              <div class="module__body">
+                <p>
+                  Après votre achat sur le site, ouvrez un <strong>ticket sur Discord</strong> pour recevoir vos <strong>Bordcoin</strong>.
+                  <br><br>
+                  Livraison rapide et support disponible.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="panel">
+            <div class="panel__heading">
+              <h1>Bordeaux Intervention</h1>
+            </div>
+            <div class="panel__body markup__body">
+              <p><strong>En combien de temps les achats sont livrés ?</strong></p>
+              <p>Tous les achats sont livrés dans un délai de <strong>1 heure maximum</strong> (souvent bien plus rapide).</p>
+
+              <hr>
+
+              <p><strong>Comment recevoir mes Bordcoin ?</strong></p>
+              <p>Une fois l’achat effectué sur <a href="coins.html">la boutique</a>, rejoignez le Discord et créez un ticket pour la livraison.</p>
+
+              <hr>
+
+              <p><strong>Besoin d’aide ?</strong></p>
+              <p>Support disponible sur Discord : <a href="https://discord.gg/D9NrDcSKhU" target="_blank" rel="noopener">clique ici</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- WEBSITE FOOTER -->
+  <footer>
+    <div class="container">
+      <div>
+        <h3>&copy; Bordeaux Intervention <span id="copyrightYear">2026</span></h3>
+      </div>
+      <div>
+        <p><a href="terms.html">Conditions / CGU</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- POPUP COPY CONNECT -->
+  <div class="popup">
+    <h2>Connect copié dans le presse-papiers ✅</h2>
+    <button class="btn btn--primary" id="closePopup">Fermer</button>
+    <img class="popup__logoBackground unselectable" src="image/Logo_Bordeaux_Intervention.png" />
+  </div>
+  <div class="popupBack"></div>
+
+  <!-- SCRIPTS (minimum nécessaire) -->
+  <script>
+    // FOOTER YEAR
+    document.getElementById("copyrightYear").innerText = new Date().getFullYear();
+
+    // MENUS
+    function manageMenu(action, name) {
+      const toggle = [...document.querySelectorAll(".menuWrapper")].filter(i => i.dataset.toggle == name)[0];
+      if (!toggle) return;
+      if (action == "open") toggle.classList.add("menuWrapper--open");
+      else toggle.classList.remove("menuWrapper--open");
+    }
+
+    // SERVER COPY FUNCTIONALITY
+    let serverBtn = document.getElementById("serverLink");
+    let closePopupBtn = document.getElementById("closePopup");
+    let popup = document.querySelector(".popup");
+    let popupBack = document.querySelector(".popupBack");
+
+    function popupDisplay(value) {
+      popup.style.display = value;
+      popupBack.style.display = value;
+    }
+
+    function fallbackCopyTextToClipboard(text) {
+      var textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.top = "0";
+      textArea.style.left = "0";
+      textArea.style.position = "fixed";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try { document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(textArea);
+    }
+
+    function copyTextToClipboard(text) {
+      if (!navigator.clipboard) return fallbackCopyTextToClipboard(text);
+      navigator.clipboard.writeText(text).catch(() => fallbackCopyTextToClipboard(text));
+    }
+
+    serverBtn.addEventListener("click", () => {
+      popupDisplay("block");
+      copyTextToClipboard(document.getElementById("serverText").dataset.ip);
+    });
+
+    closePopupBtn.addEventListener("click", () => popupDisplay("none"));
+    popupBack.addEventListener("click", () => popupDisplay("none"));
+  </script>
+</body>
+</html>
